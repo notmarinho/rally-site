@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rally: the scoreboard for your volleyball crew</title>
+<meta name="description" content="Draw balanced teams, score every point with one tap and see who ruled the court.">
+<meta name="theme-color" content="#2A3CF5">
+<meta property="og:title" content="Rally: the scoreboard for your volleyball crew">
+<meta property="og:description" content="Draw balanced teams, score every point with one tap and see who ruled the court.">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="../en/index.html"><img src="../img/icon.png" alt="" width="40" height="40">Rally</a>
+  <nav>
+    <a href="../en/support.html">Support</a>
+    <a href="../index.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+  </nav>
+</header>
+<main id="main">
+
+<section class="hero">
+  <h1>The scoreboard for your volleyball crew</h1>
+  <p class="lead">Draw balanced teams, score every point with one tap and see who ruled the court.</p>
+  <div class="stores"><span class="store soon"><small>Coming soon to</small>App Store</span><span class="store soon"><small>Coming soon to</small>Google Play</span></div>
+  <div class="board">
+    <button class="score" data-team="a" aria-label="Point for Tubarões"><span class="team">Tubarões</span><span class="n" aria-live="polite">18</span></button>
+    <div class="phone"><img src="../img/placar.webp" alt="Rally live scoreboard on a phone" width="660" height="1434"></div>
+    <button class="score" data-team="b" aria-label="Point for Maré Alta"><span class="team">Maré Alta</span><span class="n" aria-live="polite">17</span></button>
+  </div>
+  <p class="hint">Tap a score to add a point.</p>
+</section>
+<div class="sheet">
+
+<section class="row">
+  <div class="copy"><h2>Fair teams, no arguing</h2><p>Pick who showed up. Rally splits players by level and position, and you can still swap people or draw again.</p></div>
+  <div class="phone"><img src="../img/times.webp" alt="Drawn teams screen" width="660" height="1434" loading="lazy"></div>
+</section>
+<section class="row">
+  <div class="copy"><h2>Every point has an owner</h2><p>Attack, block, ace or opponent error. Record who scored, or keep just the score in a quick match.</p></div>
+  <div class="phone"><img src="../img/quem-marcou.webp" alt="Screen to choose who scored the point" width="660" height="1434" loading="lazy"></div>
+</section>
+<section class="row">
+  <div class="copy"><h2>The ranking settles it</h2><p>Points, wins, average, aces and blocks from every match, with a podium and full history.</p></div>
+  <div class="phone"><img src="../img/ranking.webp" alt="Ranking screen with podium" width="660" height="1434" loading="lazy"></div>
+</section>
+<section class="wide">
+  <h2>Turn it sideways and read it from the back line</h2><p>Rotate the phone and the score fills the screen. Drag up or down to fix a point.</p>
+  <img src="../img/placar-land.webp" alt="Rally scoreboard with the phone in landscape" width="1434" height="660" loading="lazy">
+</section>
+<section class="faq"><h2>Before the serve</h2><details><summary>Do I need an account?</summary><p>No. Open the app and play.</p></details><details><summary>Does it work offline?</summary><p>Yes. Players and matches stay on your device. The internet is only used to fetch app updates.</p></details><details><summary>Are there ads or in-app purchases?</summary><p>No. Rally is free and has no ads.</p></details><details><summary>Is the app in English?</summary><p>Not yet. The app interface is in Brazilian Portuguese.</p></details></section>
+</div>
+<section class="end"><h2>Ready to play?</h2><div class="stores"><span class="store soon"><small>Coming soon to</small>App Store</span><span class="store soon"><small>Coming soon to</small>Google Play</span></div></section>
+<script>
+for (const b of document.querySelectorAll('.score')) b.addEventListener('click', () => {
+  const n = b.querySelector('.n');
+  n.textContent = (Number(n.textContent) + 1) % 100;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    n.animate([{ transform: 'translateY(45%) scaleY(1.35)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+});
+</script>
+</main>
+<footer>
+  <span>Made by Artcode Consultoria Ltda</span>
+  <nav><a href="../en/privacy.html">Privacy</a><a href="../en/support.html">Support</a></nav>
+</footer>
+</body>
+</html>

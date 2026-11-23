@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rally: O placar do vôlei da galera</title>
+<meta name="description" content="Sorteie times equilibrados, marque cada ponto com um toque e veja quem mandou na quadra.">
+<meta name="theme-color" content="#2A3CF5">
+<meta property="og:title" content="Rally: O placar do vôlei da galera">
+<meta property="og:description" content="Sorteie times equilibrados, marque cada ponto com um toque e veja quem mandou na quadra.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="40" height="40">Rally</a>
+  <nav>
+    <a href="suporte.html">Suporte</a>
+    <a href="en/index.html" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+<main id="main">
+
+<section class="hero">
+  <h1>O placar do vôlei da galera</h1>
+  <p class="lead">Sorteie times equilibrados, marque cada ponto com um toque e veja quem mandou na quadra.</p>
+  <div class="stores"><span class="store soon"><small>Em breve na</small>App Store</span><span class="store soon"><small>Em breve na</small>Google Play</span></div>
+  <div class="board">
+    <button class="score" data-team="a" aria-label="Ponto para Tubarões"><span class="team">Tubarões</span><span class="n" aria-live="polite">18</span></button>
+    <div class="phone"><img src="img/placar.webp" alt="Placar ao vivo do Rally no celular" width="660" height="1434"></div>
+    <button class="score" data-team="b" aria-label="Ponto para Maré Alta"><span class="team">Maré Alta</span><span class="n" aria-live="polite">17</span></button>
+  </div>
+  <p class="hint">Toque em um placar para marcar ponto.</p>
+</section>
+<div class="sheet">
+
+<section class="row">
+  <div class="copy"><h2>Times justos, sem discussão</h2><p>Diga quem veio jogar. O Rally divide por nível e posição, e você ainda pode trocar jogadores ou sortear de novo.</p></div>
+  <div class="phone"><img src="img/times.webp" alt="Tela de times sorteados" width="660" height="1434" loading="lazy"></div>
+</section>
+<section class="row">
+  <div class="copy"><h2>Cada ponto tem dono</h2><p>Ataque, bloqueio, ace ou erro do adversário. Marque quem pontuou ou siga só com o placar, na partida rápida.</p></div>
+  <div class="phone"><img src="img/quem-marcou.webp" alt="Tela para escolher quem marcou o ponto" width="660" height="1434" loading="lazy"></div>
+</section>
+<section class="row">
+  <div class="copy"><h2>O ranking resolve a resenha</h2><p>Pontos, vitórias, média, aces e bloqueios de todas as partidas, com pódio e histórico.</p></div>
+  <div class="phone"><img src="img/ranking.webp" alt="Tela de ranking com pódio" width="660" height="1434" loading="lazy"></div>
+</section>
+<section class="wide">
+  <h2>Deitado, dá para ver do fundo da quadra</h2><p>Vire o celular e o placar ocupa a tela inteira. Arraste para cima ou para baixo para corrigir um ponto.</p>
+  <img src="img/placar-land.webp" alt="Placar do Rally com o celular na horizontal" width="1434" height="660" loading="lazy">
+</section>
+<section class="faq"><h2>Antes do saque</h2><details><summary>Preciso criar conta?</summary><p>Não. Abra o app e jogue.</p></details><details><summary>Funciona sem internet?</summary><p>Sim. Jogadores e partidas ficam no seu aparelho. A internet só serve para buscar atualizações do app.</p></details><details><summary>Tem anúncio ou compra dentro do app?</summary><p>Não. O Rally é gratuito e não tem anúncios.</p></details></section>
+</div>
+<section class="end"><h2>Bora pra quadra?</h2><div class="stores"><span class="store soon"><small>Em breve na</small>App Store</span><span class="store soon"><small>Em breve na</small>Google Play</span></div></section>
+<script>
+for (const b of document.querySelectorAll('.score')) b.addEventListener('click', () => {
+  const n = b.querySelector('.n');
+  n.textContent = (Number(n.textContent) + 1) % 100;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    n.animate([{ transform: 'translateY(45%) scaleY(1.35)' }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+});
+</script>
+</main>
+<footer>
+  <span>Feito por Artcode Consultoria Ltda</span>
+  <nav><a href="privacidade.html">Privacidade</a><a href="suporte.html">Suporte</a></nav>
+</footer>
+</body>
+</html>

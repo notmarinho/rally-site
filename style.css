@@ -1,0 +1,65 @@
+/* Quadra azul de ponta a ponta; o placar gigante ladeia o celular como num ginásio. */
+@font-face { font-family: 'Sofia Display'; src: url(fonts/SofiaSansExtraCondensed_900Black_Italic.ttf); font-weight: 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Sofia'; src: url(fonts/SofiaSans_400Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Sofia'; src: url(fonts/SofiaSans_700Bold.ttf); font-weight: 700; font-display: swap; }
+:root {
+  --court: #2A3CF5; --court-deep: #1A27B4; --ball: #FFD21F; --coral: #FF4D3D; --ink: #0D1240; --ink-soft: #4A5088;
+  --display: italic 900 1em/0.9 'Sofia Display', 'Arial Narrow', Impact, sans-serif;
+  --gut: max(20px, env(safe-area-inset-left, 0px));
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--court); color: #fff; font: 400 18px/1.55 'Sofia', system-ui, sans-serif; overflow-x: clip; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ball); outline-offset: 3px; }
+h1, h2 { font: var(--display); margin: 0; text-wrap: balance; }
+img { max-width: 100%; height: auto; display: block; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: var(--ball); color: var(--ink); padding: 8px 12px; z-index: 9; }
+
+.bar, footer { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; max-width: 1120px; margin: 0 auto; padding: 18px var(--gut); }
+.bar nav, footer nav { display: flex; gap: 22px; }
+.bar nav a, footer a { text-decoration: none; padding-block: 10px; } .bar nav a:hover, footer a:hover { text-decoration: underline; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: var(--display); font-size: 34px; }
+.brand img { border-radius: 10px; }
+
+.hero { text-align: center; padding: 40px var(--gut) 0; max-width: 1240px; margin: 0 auto; }
+.hero h1 { font-size: clamp(60px, 10vw, 136px); max-width: 10em; margin-inline: auto; }
+.lead { font-size: clamp(18px, 2vw, 22px); max-width: 34em; margin: 22px auto 28px; text-wrap: balance; }
+.stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.store { display: grid; text-align: left; line-height: 1.15; font-weight: 700; font-size: 19px; padding: 10px 22px; border-radius: 14px; background: var(--ball); color: var(--ink); text-decoration: none; }
+.store small { font-weight: 400; font-size: 13px; }
+.store.soon { background: none; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+
+.board { display: grid; grid-template-columns: 1fr minmax(0, 320px) 1fr; align-items: end; margin-top: 48px; position: relative; }
+.board::after { content: ''; position: absolute; left: 50%; width: 100vw; bottom: 0; height: 8px; margin-left: -50vw; background: #fff; }
+.board .phone { margin-bottom: -60px; z-index: 1; }
+.phone img { border-radius: 44px; border: 9px solid var(--ink); background: var(--ink); }
+.score { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; align-self: stretch; align-content: center; padding: 20px 0; user-select: none; -webkit-user-select: none; touch-action: manipulation; overflow: hidden; }
+.score:focus-visible { outline: 3px solid var(--ball); outline-offset: -8px; }
+.score .team { font-weight: 700; font-size: clamp(15px, 1.6vw, 20px); }
+.score .n { font: var(--display); font-size: clamp(110px, 25vw, 360px); line-height: 0.84; font-variant-numeric: tabular-nums; display: block; padding-right: .06em; }
+.score[data-team=a] .n { color: var(--ball); }
+.hint { margin: 0; position: relative; font-size: 15px; padding: 78px var(--gut) 0; margin-inline: calc(50% - 50vw); }
+
+.sheet { padding: 72px var(--gut) 96px; }
+.row { max-width: 980px; margin: 0 auto 88px; display: grid; grid-template-columns: 1.15fr minmax(0, 300px); justify-content: space-between; align-items: center; gap: 64px; }
+.row:nth-of-type(even) { grid-template-columns: minmax(0, 300px) 1.15fr; } .row:nth-of-type(even) .copy { order: 2; }
+.row h2, .wide h2, .faq h2 { font-size: clamp(46px, 6vw, 80px); color: var(--ball); }
+.row p, .wide p { font-size: 20px; max-width: 30em; margin: 18px 0 0; }
+.wide { max-width: 980px; margin: 0 auto 88px; }
+.wide img { margin-top: 36px; border-radius: 40px; border: 9px solid var(--ink); background: var(--ink); width: 100%; }
+.faq { max-width: 720px; margin: 0 auto; } .faq h2 { margin-bottom: 20px; }
+details { border-bottom: 2px solid rgb(255 255 255 / .35); } summary { cursor: pointer; font-weight: 700; padding: 18px 0; } details p { margin: 0 0 20px; }
+.end { text-align: center; padding: 96px var(--gut); border-top: 8px solid #fff; } .end h2 { font-size: clamp(64px, 11vw, 150px); margin-bottom: 32px; }
+footer { font-size: 15px; border-top: 2px solid rgb(255 255 255 / .3); max-width: none; padding-inline: max(var(--gut), calc(50vw - 560px)); }
+
+article { max-width: 760px; margin: 24px auto 72px; background: #fff; color: var(--ink); border-radius: 28px; padding: clamp(24px, 6vw, 64px); }
+article h1 { font-size: clamp(54px, 9vw, 88px); color: var(--court); } article h2 { font: 700 20px/1.3 'Sofia', system-ui, sans-serif; margin: 32px 0 6px; } article p { margin: 0 0 12px; }
+article h1 + p { margin-top: 18px; } .date { color: var(--ink-soft); } article a { color: var(--court); }
+@media (max-width: 800px) { article { margin-inline: 16px; } }
+
+@media (max-width: 720px) {
+  .board { grid-template-columns: 1fr 1fr; } .board .phone { grid-column: 1 / -1; order: 3; width: min(280px, 74vw); justify-self: center; }
+  .row, .row:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); gap: 32px; } .row:nth-of-type(even) .copy { order: 0; }
+  .row .phone { width: min(280px, 80%); margin-inline: auto; }
+  .wide img { border-width: 5px; border-radius: 20px; }
+}
